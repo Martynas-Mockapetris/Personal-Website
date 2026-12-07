@@ -1,0 +1,12 @@
+import Navbar from './Navbar';
+
+const Hero = () => {
+  return (
+    <div className="w-full h-screen">
+      <Navbar />
+      Hero Section
+    </div>
+  );
+};
+
+export default Hero;
