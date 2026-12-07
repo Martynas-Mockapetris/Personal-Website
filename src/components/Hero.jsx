@@ -1,10 +1,25 @@
 import Navbar from './Navbar';
-import { letters } from '../data/index';
-import { useState } from 'react';
+import { letters, professionTexts } from '../data/index';
+import { useEffect, useState } from 'react';
 
 const Hero = () => {
+  const [hoveredLetter, setHoveredLetter] = useState(null);
+  const [currentProfession, setCurrentProfession] = useState(professionTexts[0]);
+  const [isRotating, setIsRotating] = useState(false);
 
-    const [hoveredLetter, setHoveredLetter] = useState(null);
+  let currentProfessionIndex = 0;
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsRotating(true);
+      setTimeout(() => {
+        currentProfessionIndex = (currentProfessionIndex + 1) % professionTexts.length;
+        setCurrentProfession(professionTexts[currentProfessionIndex]);
+        setIsRotating(false);
+      }, 300);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="w-full h-screen flex flex-col justify-center items-center">
@@ -18,6 +33,9 @@ const Hero = () => {
                 <img src={letter.img} alt={`Hover image ${index + 1}`} className={`xl:h-36 h-24 absolute bottom-full -translate-x-1/2 ${letter.rotate} ${hoveredLetter === index ? 'visible' : 'invisible'}`} />
               </span>
             ))}
+          </span>
+          <span className="xl:text-6xl md:text-4xl text-2xl tracking-wider xl:py-4 py-2 overflow-hidden">
+            I'm <span className={`inline-block xl:w-[380px] md:w-[240px] w-[160px] lg:ml-6 ml-2 font-extrabold transform origin-left duration-200 ease-in ${isRotating ? 'animate-ping' : 'animate-pulse'}`}>{currentProfession}</span> Web Developer
           </span>
         </h1>
       </div>
