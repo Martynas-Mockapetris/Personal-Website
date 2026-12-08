@@ -31,7 +31,7 @@ const Hero = () => {
     <div className="w-full h-screen flex flex-col justify-center items-center isolate">
       <Navbar />
       <div className="flex flex-col md:items-center items-start xl:gap-y-10 gap-y-3 xl:mb-0 md:mb-20 mb-0">
-        <h1 className="flex flex-col xl:space-y-8 md:space-y-4 space-y-2 xl:text-6xl md:text-4xl text-3xl md:font-normal font-bolder text-yellow-500">
+        <h1 className="flex flex-col xl:space-y-8 md:space-y-4 space-y-2 xl:text-6xl md:text-4xl text-3xl md:font-normal font-bolder">
           <span className="flex">
             {letters.map((letter, index) => (
               <span key={index} className="inline-block md:w-38 w-32 xl:-mr-20 -mr-24 relative" onMouseEnter={() => setHoveredLetter(index)} onMouseLeave={() => setHoveredLetter(null)}>
@@ -48,24 +48,24 @@ const Hero = () => {
           onClick={handleReadMyStoryClick}
           onMouseEnter={() => setRoadImageOpacity(0.8)}
           onMouseLeave={() => setRoadImageOpacity(0.5)}
-          className="xl:w-100 md:w-75 w-67.5 bg-gray-200 md:py-1 py-0 md:px-4 px-2 xl:text-2xl md:text-xl text-base text-gray-900 tracking-widest rounded-r-full flex justify-between items-center md:mr-auto md:mx-0 mx-auto cursor-pointer"
+          className="xl:w-100 md:w-75 w-67.5 bg-gray-900 dark:bg-gray-200 md:py-1 py-0 md:px-4 px-2 xl:text-2xl md:text-xl text-base text-white dark:text-gray-900 tracking-widest rounded-r-full flex justify-between items-center md:mr-auto md:mx-0 mx-auto cursor-pointer transition-colors duration-500"
         >
           {isTextVisible ? 'Hide my story' : 'Read my story'} <i className={` bx ${isTextVisible ? 'bx-book' : 'bx-book-open'}`}></i>
         </button>
         <div className="flex md:gap-12 gap-2 mr-auto mt-2">
           {socialIcons.map((social, index) => (
-            <a key={index} href={social.link} target="_blank" rel="noopener noreferrer" className="xl:text-3xl md:text-2xl text-yellow-500 hover:text-white transition-colors duration-300">
+            <a key={index} href={social.link} target="_blank" rel="noopener noreferrer" className="xl:text-3xl md:text-2xl text-red-500 dark:text-yellow-500 dark:hover:text-white hover:text-gray-900 transition-colors duration-500">
               <i className={`${social.icon}`}></i>
             </a>
           ))}
         </div>
         <div className="lg:w-150 md:w-125 w-87.5 absolute left-1/2 -translate-x-1/2 -z-10">
           <img src="images/road.png" alt="Road Image" className="w-full mx-auto transition-opacity duration-300" style={{ opacity: roadImageOpacity }} />
-          <span className="xl:text-xs md:text-[10px] text-[8px] font-bold tracking-wide text-yellow-500 absolute -top-5 xl:right-22 lg:right-26 md:right-18 right-10 rotate-[3.5deg] animate-bounce">Looking for new opportunities</span>
+          <span className="xl:text-xs md:text-[10px] text-[8px] font-bold tracking-wide absolute -top-5 xl:right-22 lg:right-26 md:right-18 right-10 rotate-[3.5deg] animate-bounce">Looking for new opportunities</span>
           <div
-            className={`xl:h-37.5 h-25 xl:text-lg md:text-base text-xs font-light text-gray-200 text-justify tracking-wide overflow-y-auto transform transition-transform origin-top duration-300 custom-scrollbar my-2 ${isTextVisible ? 'scale-y-100' : 'scale-y-0'}`}
+            className={`xl:h-45 h-37.5 xl:text-lg md:text-base text-xs font-light text-gray-900 dark:text-gray-200 text-justify tracking-wide overflow-y-auto transform transition-transform origin-top duration-300 custom-scrollbar my-2 ${isTextVisible ? 'scale-y-100' : 'scale-y-0'}`}
           >
-            <p className="xl:py-3 py-1 px-3 first-letter:text-[30px] first-letter:ml-5 first-letter:text-yellow-500 ">{aboutText}</p>
+            <p className="xl:py-3 py-1 px-3 first-letter:text-[30px] first-letter:ml-5 dark:first-letter:text-yellow-500 first-letter:text-red-500 ">{aboutText}</p>
           </div>
         </div>
       </div>
