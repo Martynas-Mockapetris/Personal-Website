@@ -1,11 +1,13 @@
 import Navbar from './Navbar';
-import { letters, professionTexts } from '../data/index';
+import { letters, professionTexts, aboutText, socialIcons } from '../data/index';
 import { useEffect, useState } from 'react';
 
 const Hero = () => {
   const [hoveredLetter, setHoveredLetter] = useState(null);
   const [currentProfession, setCurrentProfession] = useState(professionTexts[0]);
   const [isRotating, setIsRotating] = useState(false);
+  const [isTextVisible, setIsTextVisible] = useState(false);
+  const [roadImageOpacity, setRoadImageOpacity] = useState(0.5);
 
   let currentProfessionIndex = 0;
 
@@ -21,8 +23,12 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const handleReadMyStoryClick = () => {
+    setIsTextVisible(!isTextVisible);
+  };
+
   return (
-    <div className="w-full h-screen flex flex-col justify-center items-center">
+    <div className="w-full h-screen flex flex-col justify-center items-center isolate">
       <Navbar />
       <div className="flex flex-col md:items-center items-start xl:gap-y-10 gap-y-3 xl:mb-0 md:mb-20 mb-0">
         <h1 className="flex flex-col xl:space-y-8 md:space-y-4 space-y-2 xl:text-6xl md:text-4xl text-3xl md:font-normal font-bolder text-yellow-500">
@@ -35,9 +41,33 @@ const Hero = () => {
             ))}
           </span>
           <span className="xl:text-6xl md:text-4xl text-2xl tracking-wider xl:py-4 py-2 overflow-hidden">
-            I'm <span className={`inline-block xl:w-[380px] md:w-[240px] w-[160px] lg:ml-6 ml-2 font-extrabold transform origin-left duration-200 ease-in ${isRotating ? 'animate-ping' : 'animate-pulse'}`}>{currentProfession}</span> Web Developer
+            I'm <span className={`inline-block xl:w-95 md:w-60 w-40 lg:ml-6 ml-2 font-extrabold transform origin-left duration-200 ease-in ${isRotating ? 'rotate-100' : 'animate-pulse'}`}>{currentProfession}</span> Web Developer
           </span>
         </h1>
+        <button
+          onClick={handleReadMyStoryClick}
+          onMouseEnter={() => setRoadImageOpacity(0.8)}
+          onMouseLeave={() => setRoadImageOpacity(0.5)}
+          className="xl:w-100 md:w-75 w-67.5 bg-gray-200 md:py-1 py-0 md:px-4 px-2 xl:text-2xl md:text-xl text-base text-gray-900 tracking-widest rounded-r-full flex justify-between items-center md:mr-auto md:mx-0 mx-auto cursor-pointer"
+        >
+          {isTextVisible ? 'Hide my story' : 'Read my story'} <i className={` bx ${isTextVisible ? 'bx-book' : 'bx-book-open'}`}></i>
+        </button>
+        <div className="flex md:gap-12 gap-2 mr-auto mt-2">
+          {socialIcons.map((social, index) => (
+            <a key={index} href={social.link} target="_blank" rel="noopener noreferrer" className="xl:text-3xl md:text-2xl text-yellow-500 hover:text-white transition-colors duration-300">
+              <i className={`${social.icon}`}></i>
+            </a>
+          ))}
+        </div>
+        <div className="lg:w-150 md:w-125 w-87.5 absolute left-1/2 -translate-x-1/2 -z-10">
+          <img src="images/road.png" alt="Road Image" className="w-full mx-auto transition-opacity duration-300" style={{ opacity: roadImageOpacity }} />
+          <span className="xl:text-xs md:text-[10px] text-[8px] font-bold tracking-wide text-yellow-500 absolute -top-5 xl:right-22 lg:right-26 md:right-18 right-10 rotate-[3.5deg] animate-bounce">Looking for new opportunities</span>
+          <div
+            className={`xl:h-37.5 h-25 xl:text-lg md:text-base text-xs font-light text-gray-200 text-justify tracking-wide overflow-y-auto transform transition-transform origin-top duration-300 custom-scrollbar my-2 ${isTextVisible ? 'scale-y-100' : 'scale-y-0'}`}
+          >
+            <p className="xl:py-3 py-1 px-3 first-letter:text-[30px] first-letter:ml-5 first-letter:text-yellow-500 ">{aboutText}</p>
+          </div>
+        </div>
       </div>
     </div>
   );

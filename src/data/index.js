@@ -8,7 +8,12 @@ export const letters = [
 
 export const professionTexts = ['a Front End', 'a Back End', 'a Full Stack'];
 
-export const socialIcons = [{ icon: 'bxl bx-linkedin' }, { icon: 'bxl bx-github' }, { icon: 'bx bxl-facebook-square' }, { icon: 'bxr2f bx-globe-3' }];
+export const socialIcons = [
+  { icon: 'bxl bx-linkedin', link: 'https://linkedin.com/in/martynas-mockapetris/' },
+  { icon: 'bxl bx-github', link: 'https://github.com/Martynas-Mockapetris' },
+  { icon: 'bxl bx-facebook-circle', link: 'https://www.facebook.com/mockapetris.martynas' },
+  { icon: 'bx bx-globe-3', link: 'https://martynas-mockapetris.github.io/Portfolio/' }
+];
 
 export const aboutText = `Martynas Mockapetris is a passionate full-stack web developer specializing in building modern, scalable, and user-focused web applications. With expertise in React and the MERN stack, he combines strong technical knowledge with a keen eye for design to develop intuitive, responsive, and reliable digital solutions. His approach to development emphasizes clean architecture, maintainable code, performance, and user experience, ensuring that every application balances functionality with visual appeal.
 
