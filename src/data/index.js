@@ -28,7 +28,7 @@ export const skillCards = [
     icon: 'bx bx-pen',
     title: 'Design',
     description:
-      'Design is all about creating visually appealing and user-friendly interfaces. I specialize in UI/UX design, ensuring every project balances aesthetics with functionality. Using tools like Figma and Adobe XD, I craft intuitive layouts that enhance user experience. From wireframes to high-fidelity prototypes, I focus on clean, minimal, and modern designs tailored for web and mobile applications.',
+      'Design is all about creating visually appealing and user-friendly interfaces. I specialize in UI/UX design, ensuring every project balances aesthetics with functionality. Using tools like Figma, I craft intuitive layouts that enhance user experience. From wireframes to high-fidelity prototypes, I focus on clean, minimal, and modern designs tailored for web and mobile applications.',
     projectCount: 3,
     hoverPosition: {
       large: 'bottom',
@@ -36,7 +36,7 @@ export const skillCards = [
     }
   },
   {
-    icon: 'bx bxs-file-doc',
+    icon: 'bx bx-file',
     title: 'Front-End Dev',
     description:
       'Front-end development is about bringing designs to life through clean and efficient code. I specialize in HTML, CSS, and JavaScript, along with frameworks like React to build dynamic and interactive web applications. My focus is on performance, accessibility, and responsiveness, ensuring that every website functions flawlessly across all devices and screen sizes.',
@@ -47,18 +47,18 @@ export const skillCards = [
     }
   },
   {
-    icon: 'bx bxs-devices',
+    icon: 'bx bx-devices',
     title: 'RWD',
     description:
       "In today's digital world, ensuring a seamless user experience across all devices is crucial. I implement responsive design techniques using modern CSS frameworks like Tailwind CSS and Bootstrap. By employing fluid grids, flexible layouts, and media queries, I create web pages that look great and function perfectly on desktops, tablets, and smartphones.",
     projectCount: 3,
     hoverPosition: {
-      large: 'top',
+      large: 'bottom',
       small: 'bottom'
     }
   },
   {
-    icon: 'bx bx-data',
+    icon: 'bx bx-database',
     title: 'Back-End Dev',
     description:
       'Back-end development powers the functionality behind web applications. I work with Node.js and databases like MongoDB and PostgreSQL to build secure and scalable server-side applications. Whether handling authentication, managing API requests, or optimizing database queries, I ensure data is processed efficiently and securely to support seamless front-end interactions.',
@@ -69,8 +69,8 @@ export const skillCards = [
     }
   },
   {
-    icon: 'bx bxl-github',
-    title: 'Git Version Control',
+    icon: 'bxl bx-github',
+    title: 'Git Control',
     description:
       'Version control is essential for modern web development, and Git is my go-to tool for managing code efficiently. I use GitHub for collaboration, handling pull requests, merging branches, and tracking project changes. Whether working solo or in a team, I ensure code is well-documented, structured, and easily maintainable through proper versioning practices.',
     projectCount: 3,
