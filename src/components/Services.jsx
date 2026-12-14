@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { skillCards } from '../data/index';
+import Navigation from './Navigation';
 
 const Services = () => {
   const [hoveredCardIndex, setHoveredCardIndex] = useState(null);
@@ -25,7 +26,7 @@ const Services = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center px-4 xl:py-0 py-10">
+    <div id='services' className="min-h-screen flex flex-col justify-center items-center px-4 xl:py-0 py-10">
       <h2 className="text-4xl font-light mb-32 xl:mt-0 mt-12">Skill-Stack</h2>
 
       <div className="w-full xl:w-225 lg:w-200 md:w-150 grid grid-cols-1 lg:grid-cols-6 lg:gap-12 gap-32 xl:mb-0 mb-16">
@@ -65,6 +66,7 @@ const Services = () => {
           </div>
         ))}
       </div>
+      <Navigation section="services" />
     </div>
   );
 };
