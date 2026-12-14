@@ -28,11 +28,11 @@ const Hero = () => {
   };
 
   return (
-    <div id='home' className="w-full h-screen flex flex-col justify-center items-center isolate relative z-10">
+    <div id="home" className="w-full h-screen flex flex-col justify-center items-center isolate relative z-10">
       <Navbar />
       <div className="flex flex-col md:items-center items-start xl:gap-y-10 gap-y-3 xl:mb-0 md:mb-20 mb-0">
-        <h1 className="flex flex-col xl:space-y-8 md:space-y-4 space-y-2 xl:text-6xl md:text-4xl text-3xl md:font-normal font-bolder">
-          <span className="flex">
+        <h1 className="flex flex-col xl:space-y-8 md:space-y-4 space-y-2 xl:text-6xl md:text-4xl text-3xl md:font-normal font-bolder mt-8 md:mt-0">
+          <span className="flex mx-auto md:mx-0">
             {letters.map((letter, index) => (
               <span key={index} className="inline-block md:w-38 w-32 xl:-mr-20 -mr-24 relative" onMouseEnter={() => setHoveredLetter(index)} onMouseLeave={() => setHoveredLetter(null)}>
                 {letter.char}
@@ -40,8 +40,8 @@ const Hero = () => {
               </span>
             ))}
           </span>
-          <span className="xl:text-6xl md:text-4xl text-2xl tracking-wider xl:py-4 py-2 overflow-hidden">
-            I'm <span className={`inline-block xl:w-95 md:w-60 w-40 lg:ml-6 ml-2 font-extrabold transform origin-left duration-200 ease-in ${isRotating ? 'rotate-100' : 'animate-pulse'}`}>{currentProfession}</span> Web Developer
+          <span className="xl:text-6xl md:text-4xl text-2xl tracking-wider xl:py-4 py-2 overflow-hidden text-center">
+            I'm <span className={`inline-block xl:w-95 md:w-60 w-40 lg:ml-6 ml-2 font-extrabold transform origin-left duration-200 ease-in ${isRotating ? 'hidden md:rotate-100' : 'animate-pulse'}`}>{currentProfession}</span> Web Developer
           </span>
         </h1>
         <button
@@ -52,7 +52,7 @@ const Hero = () => {
         >
           {isTextVisible ? 'Hide my story' : 'Read my story'} <i className={` bx ${isTextVisible ? 'bx-book' : 'bx-book-open'}`}></i>
         </button>
-        <div className="flex md:gap-12 gap-2 mr-auto mt-2">
+        <div className="flex md:gap-12 gap-6 mr-auto mt-2 absolute md:relative left-4 md:left-auto top-20 md:top-auto flex-col md:flex-row">
           {socialIcons.map((social, index) => (
             <a key={index} href={social.link} target="_blank" rel="noopener noreferrer" className="xl:text-3xl md:text-2xl text-red-500 dark:text-yellow-500 dark:hover:text-white hover:text-gray-900 transition-colors duration-500">
               <i className={`${social.icon}`}></i>

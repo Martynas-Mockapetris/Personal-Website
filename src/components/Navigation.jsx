@@ -35,7 +35,7 @@ const Navigation = () => {
   };
 
   return (
-    <div className="fixed top-1/2 -translate-y-1/2 right-12 z-50 flex h-75 w-px flex-col justify-between items-center bg-red-500 dark:bg-yellow-500 transition-colors duration-500">
+    <div className="fixed top-1/2 -translate-y-1/2 right-12 z-50 hidden md:flex h-75 w-px flex-col justify-between items-center bg-red-500 dark:bg-yellow-500 transition-colors duration-500">
       {sections.map((section) => (
         <button
           key={section}
